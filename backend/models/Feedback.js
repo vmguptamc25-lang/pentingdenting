@@ -1,0 +1,15 @@
+const mongoose = require("mongoose");
+
+const feedbackSchema = new mongoose.Schema({
+  name: { type: String, required: true },
+  email: { type: String, required: true },
+  mobile: { type: String, required: true },
+  rating: { type: Number, min: 1, max: 5, required: true },
+  experience: { type: String, required: true }
+});
+
+module.exports = mongoose.model(
+  "custoemerFeedback",
+  feedbackSchema,
+  "custoemerFeedback"
+);
